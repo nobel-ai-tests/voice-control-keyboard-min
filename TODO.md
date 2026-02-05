@@ -1,0 +1,28 @@
+# TODO: Voice Controller for Gemini CLI
+
+- [x] Environment Setup [setup]
+  - [x] Create Python virtual environment (`python3 -m venv venv`)
+  - [x] Install system dependencies (`sudo apt-get install portaudio19-dev python3-pyaudio`)
+  - [x] Install Python requirements (`pip install SpeechRecognition pyaudio pynput`)
+- [ ] Verify Audio Capability [test]
+  - [x] Create `test_audio.py` to list mics and record a sample
+  - [x] Implement Speech-to-Text using `SpeechRecognition` (Google Web Speech API) in `test_audio.py`
+  - [ ] Run `test_audio.py` to confirm audio input and transcription accuracy (Hardware issue in WSL)
+- [x] Verify Keyboard Capability [test]
+  - [x] Create `test_keyboard.py` to simulate key presses
+  - [x] Implement `pynput` logic to type text and press 'Enter'/'Esc'
+  - [x] Run `test_keyboard.py` (with focus switching) to confirm input simulation works
+- [x] Implement Voice Controller [backend]
+  - [x] Create `voice_controller.py` skeleton
+  - [x] Implement continuous listening loop with `adjust_for_ambient_noise`
+  - [x] Implement Command Parsing Logic:
+    - [x] Map "enter"/"ok" -> Press `Key.enter`
+    - [x] Map "clear all" -> `Ctrl+A` + `Backspace`
+    - [x] Map "stop" -> Press `Key.esc`
+    - [x] Map "quit" -> Exit
+    - [x] Default -> Type transcribed text
+  - [x] Implement graceful shutdown mechanism (e.g., `KeyboardInterrupt` handling)
+- [ ] Integration Verification [test]
+  - [ ] Run `voice_controller.py`
+  - [ ] Test interaction with a dummy text editor or terminal first
+  - [ ] Test full flow with Gemini CLI (voice -> text/command -> action)
